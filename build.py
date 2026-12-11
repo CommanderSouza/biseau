@@ -67,8 +67,7 @@ def build(source, output):
                 convert_cursor(entry, target)
         (staging / "index.theme").write_text(
             "[Icon Theme]\nName=Biseau\n"
-            "Comment=Bibata Modern Classic cursors in grayscale\n"
-            "Inherits=Adwaita\n",
+            "Comment=Bibata Modern Classic cursors in grayscale\n",
             encoding="utf-8",
         )
         shutil.copyfile(Path(__file__).with_name("LICENSE"), staging / "LICENSE")
