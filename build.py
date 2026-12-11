@@ -31,6 +31,12 @@ CORNER_DIRECTIONS = {
     "bottom_left_corner": (1, -1),
     "bottom_right_corner": (-1, -1),
 }
+# Inclusive pixel spans from tip to heel at the usual 20 px size.
+ARROW_ROWS = (
+    (1, 2), (0, 3), (0, 4), (0, 5), (0, 7), (0, 7),
+    (0, 9), (0, 9), (0, 11), (0, 11), (0, 13), (0, 14),
+    (0, 13), (0, 8), (0, 6), (0, 5), (0, 4), (1, 3),
+)
 
 
 def image_chunks(blob):
@@ -72,6 +78,12 @@ def draw_cursor(name, width, height, hot_x, hot_y):
             width=max(1, round(thickness * scale)),
         )
 
+    def arrow_row(shade, row, left, right):
+        x0, y0 = point(left - 1.5, row - 0.5)
+        x1, y1 = point(right - 0.5, row + 0.5)
+        draw.rectangle((min(x0, x1), y0, max(x0, x1) - 1, y1 - 1),
+                       fill=(shade, shade, shade, 255))
+
     if name in CORNER_DIRECTIONS:
         polygon(RIM, (-1, -1), (6.5, -1), (6.5, 2.5), (2.5, 2.5),
                 (2.5, 6.5), (-1, 6.5))
@@ -86,11 +98,13 @@ def draw_cursor(name, width, height, hot_x, hot_y):
                 (0, 14.1), (-6.45, 16.25), (-7.65, 14.7))
         polygon(INK, (0, 1.05), (6.2, 14.95), (0, 12.7), (-6.2, 14.95))
     else:
-        polygon(RIM, (-1.55, 0.05), (0.05, -0.85), (1.55, -0.3), (13.65, 10.25),
-                (14.1, 11.2), (12.8, 12.7), (7.25, 12.6), (4.1, 16.4),
-                (2.45, 17.25), (-1.55, 16.5))
-        polygon(INK, (-0.15, 0.95), (0.8, 0.55), (12.25, 10.65), (12.45, 11.3),
-                (6.6, 11.25), (3.25, 15.25), (2.25, 15.85), (-0.15, 15.35))
+        for row, (left, right) in enumerate(ARROW_ROWS):
+            arrow_row(RIM, row, left, right)
+        # Keep a one-pixel rim on the sides and against the rows above/below.
+        interior = zip(ARROW_ROWS, ARROW_ROWS[1:-1], ARROW_ROWS[2:])
+        for row, (above, (left, right), below) in enumerate(interior, start=1):
+            arrow_row(INK, row, max(left + 1, above[0], below[0]),
+                      min(right - 1, above[1], below[1]))
 
         if name in BADGES:
             polygon(RIM, (6.1, -0.3), (13.1, -0.3), (14.6, 1.2), (14.6, 7.75),

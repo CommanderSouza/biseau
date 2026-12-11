@@ -1,6 +1,6 @@
 # Biseau
 
-Biseau (French for “bevel”) is a neutral XCursor theme based on Bibata Modern Classic. The pointer has a clipped tip and heel, the status badges use chamfered tiles with distinct symbols, and the resize corners are faceted. The rest of Bibata's shapes and animations are rendered in grayscale.
+Biseau (French for “bevel”) is a neutral XCursor theme based on Bibata Modern Classic. The pointer has a stepped diagonal and an even pixel heel, the status badges use chamfered tiles with distinct symbols, and the resize corners are faceted. The rest of Bibata's shapes and animations are rendered in grayscale.
 
 ![Biseau cursor samples on dark and light backgrounds](docs/screenshot.png)
 
