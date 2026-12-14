@@ -9,7 +9,6 @@ import struct
 import tempfile
 from pathlib import Path
 
-from PIL import Image
 
 
 IMAGE_CHUNK = 0xFFFD0002
@@ -33,13 +32,12 @@ def convert_cursor(source, output):
     blob = bytearray(source.read_bytes())
     for _, start, width, height, _, _ in image_chunks(blob):
         end = start + width * height * 4
-        # The stored RGB channels are already premultiplied. Luminance is
-        # linear in those channel values, so alpha can be copied directly.
-        frame = Image.frombytes("RGBA", (width, height), bytes(blob[start:end]),
-                                "raw", "BGRA")
-        red, green, blue, alpha = frame.split()
-        gray = Image.merge("RGB", (red, green, blue)).convert("L")
-        blob[start:end] = Image.merge("RGBA", (gray, gray, gray, alpha)).tobytes()
+        # Pixels are BGRA with premultiplied colour. Luminance is linear in those
+        # channel values, so alpha is kept as is. Same weights as Pillow's "L".
+        for pixel in range(start, end, 4):
+            b, g, r = blob[pixel], blob[pixel + 1], blob[pixel + 2]
+            gray = (r * 19595 + g * 38470 + b * 7471 + 0x8000) >> 16
+            blob[pixel] = blob[pixel + 1] = blob[pixel + 2] = gray
     output.write_bytes(blob)
 
 

@@ -4,14 +4,19 @@ Biseau is Bibata Modern Classic in grayscale. It keeps the original silhouettes,
 
 ![Biseau cursor samples on dark and light backgrounds](docs/screenshot.png)
 
-## Build and try
+## Install
 
-Build with Python 3, Pillow and a copy of the original [Bibata Modern Classic v2.0.7 theme](https://github.com/ful1e5/Bibata_Cursor/releases/tag/v2.0.7). By default the script reads the system copy; pass `--source /path/to/Bibata-Modern-Classic` to use an extracted copy instead.
+On Arch Linux and CachyOS, install `biseau-cursor-theme` from the signed Disroot repository
+(setup in [Discordo's guide](https://git.disroot.org/souzaricardo/discordo/src/branch/noctalia/docs/arch-packages.md)):
 
 ```sh
-/usr/bin/python build.py build/Biseau
-cp -a build/Biseau ~/.local/share/icons/
+sudo pacman -S biseau-cursor-theme
 ```
+
+To build it yourself, `makepkg -D packaging/arch` downloads the original
+[Bibata Modern Classic v2.0.7 theme](https://github.com/ful1e5/Bibata_Cursor/releases/tag/v2.0.7)
+and converts it with `build.py` (plain Python 3). The script also runs on its own:
+`python build.py --source /path/to/Bibata-Modern-Classic build/Biseau`.
 
 Select **Biseau** in Noctalia's Cursor panel. Some apps cache their cursor theme and may need to be reopened. The installed Biseau theme has its own cursor files and does not need Bibata at runtime.
 
