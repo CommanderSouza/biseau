@@ -6,8 +6,8 @@ Biseau is Bibata Modern Classic in grayscale. It keeps the original silhouettes,
 
 ## Install
 
-On Arch Linux and CachyOS, install `biseau-cursor-theme` from the signed Disroot repository
-(setup in [Discordo's guide](https://git.disroot.org/souzaricardo/discordo/src/branch/noctalia/docs/arch-packages.md)):
+On Arch Linux and CachyOS, install `biseau-cursor-theme` from my signed pacman repository
+(setup in [arch-packages](https://github.com/CommanderSouza/arch-packages#set-up)):
 
 ```sh
 sudo pacman -S biseau-cursor-theme
